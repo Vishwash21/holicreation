@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Holi My Darling</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    background: linear-gradient(-45deg,#ff4e50,#f9d423,#24c6dc,#ff0084);
+    background-size:400% 400%;
+    animation: gradientBG 8s ease infinite;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    color:#fff;
+    z-index:2;
+    width:100%;
+    max-width:600px;
+}
+
+h1{
+    font-size:clamp(36px, 8vw, 70px);
+    letter-spacing:3px;
+    animation: glow 2s ease-in-out infinite alternate;
+    line-height:1.2;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #fff,0 0 20px #ff00ff;}
+    to{text-shadow:0 0 20px #fff,0 0 40px #00ffff;}
+}
+
+p{
+    margin-top:15px;
+    font-size:clamp(16px, 4vw, 22px);
+    animation: floatText 3s infinite ease-in-out;
+}
+
+@keyframes floatText{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+button{
+    margin-top:25px;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    background:#fff;
+    color:#ff0084;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff0084;
+    color:#fff;
+}
+
+.splash{
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+    animation: splashAnim 1s forwards;
+}
+
+@keyframes splashAnim{
+    0%{transform:scale(0);opacity:1;}
+    100%{transform:scale(3);opacity:0;}
+}
+
+.color{
+    position:absolute;
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    opacity:0.7;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+@media (max-width:480px){
+    button{
+        width:100%;
+        font-size:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎨 Happy Holi 🎉</h1>
+    <p>Wishing You a Colorful & Joyful Holi! Laal</p>
+    <button onclick="playMusic()">Celebrate 🎶</button>
+</div>
+
+<audio id="holiMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+document.addEventListener("click", function(e){
+    let splash = document.createElement("div");
+    splash.classList.add("splash");
+
+    let size = window.innerWidth < 500 ? 60 : Math.random()*100+50;
+    splash.style.width = size + "px";
+    splash.style.height = size + "px";
+
+    splash.style.left = e.clientX - size/2 + "px";
+    splash.style.top = e.clientY - size/2 + "px";
+
+    splash.style.background = randomColor();
+    document.body.appendChild(splash);
+
+    setTimeout(() => {
+        splash.remove();
+    },1000);
+});
+
+function randomColor(){
+    let colors = ["#ff4e50","#f9d423","#24c6dc","#ff0084","#00ff87","#ff6a00"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+let ballCount = window.innerWidth < 500 ? 15 : 30;
+
+for(let i=0;i<ballCount;i++){
+    let colorBall = document.createElement("div");
+    colorBall.classList.add("color");
+    colorBall.style.left = Math.random()*100+"vw";
+    colorBall.style.background = randomColor();
+    colorBall.style.animationDuration = (Math.random()*5+5)+"s";
+    document.body.appendChild(colorBall);
+}
+
+function playMusic(){
+    document.getElementById("holiMusic").play();
+}
+</script>
+
+</body>
+</html>
